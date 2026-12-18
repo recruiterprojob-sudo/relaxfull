@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RelaxFull Spa Salon</title>
+<meta name="description" content="Работа в спа-салоне RelaxFull. Напишите нам в Telegram или WhatsApp: расскажем о вакансиях, условиях и графике.">
+<meta name="theme-color" content="#f7f3e8">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" as="image" href="assets/bg-desktop.webp" media="(min-aspect-ratio:1001/1000)">
+<link rel="preload" as="image" href="assets/bg-tablet.webp" media="(max-aspect-ratio:1/1) and (min-aspect-ratio:651/1000)">
+<link rel="preload" as="image" href="assets/bg-phone.webp" media="(max-aspect-ratio:65/100)">
+<style>
+@font-face{font-family:Spectral;src:url(assets/spectral-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Spectral;src:url(assets/spectral-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Montserrat;font-weight:500;src:url(assets/montserrat-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Montserrat;font-weight:500;src:url(assets/montserrat-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Montserrat;font-weight:600;src:url(assets/montserrat-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Montserrat;font-weight:600;src:url(assets/montserrat-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+
+:root{--cream:#f7f3e8;--green:#184240;--green-2:#23605b;--gold:#b08a4c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--cream);color:var(--green);font:500 16px/1.6 Montserrat,Arial,sans-serif;-webkit-text-size-adjust:100%}
+
+/* Фон: отдельный рисунок для компьютера, планшета и телефона */
+.bg{position:fixed;inset:0;background:url(assets/bg-desktop.webp) center/cover no-repeat}
+
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.logo{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,22px)}
+.logo img{display:block;height:auto}
+.emblem{width:clamp(104px,23vh,250px);border-radius:50%;box-shadow:0 14px 34px -12px rgb(24 66 64/.45)}
+.word{width:clamp(170px,30vh,330px)}
+.lead{font:400 clamp(21px,3.5vh,40px)/1.3 Spectral,Georgia,serif;max-width:17em;margin-top:clamp(16px,3.8vh,38px);text-wrap:balance}
+.note{font-size:clamp(15px,2vh,21px);max-width:29em;margin-top:clamp(6px,1.2vh,12px);text-wrap:balance}
+nav{display:flex;gap:14px;margin-top:clamp(18px,3.8vh,36px)}
+nav a{display:flex;align-items:center;justify-content:center;gap:12px;width:clamp(190px,25vh,270px);height:clamp(54px,7vh,74px);border-radius:40px;
+  background:var(--green);color:#fbf8f0;font-weight:600;font-size:clamp(16px,2.1vh,21px);text-decoration:none;
+  box-shadow:0 10px 24px -10px rgb(24 66 64/.6);transition:background-color .2s,transform .2s}
+nav svg{width:1.45em;height:1.45em;fill:#e6d0a5;flex:none}
+nav a:hover{background:var(--green-2);transform:translateY(-2px)}
+nav a:active{transform:none}
+nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+@media (max-aspect-ratio:1/1){
+  .bg{background-image:url(assets/bg-tablet.webp)}
+  main{padding-bottom:17vh}
+  .emblem{width:clamp(104px,20vh,200px)}
+  .word{width:clamp(170px,26vh,260px)}
+}
+@media (max-aspect-ratio:65/100){.bg{background-image:url(assets/bg-phone.webp);background-position:50% 60%}}
+@media (max-width:520px){
+  nav{flex-direction:column;gap:12px;width:100%;max-width:300px}
+  nav a{width:100%;height:56px;font-size:17px}
+  .note{font-size:15px}
+}
+@media (max-height:620px) and (max-aspect-ratio:1/1){main{padding-bottom:9vh}}
+/* Телефон, повёрнутый горизонтально */
+@media (max-height:460px) and (min-aspect-ratio:1/1){
+  main{display:grid;grid-template-columns:auto minmax(0,400px);column-gap:36px;align-content:center;justify-content:center}
+  .bg{background-size:128% auto;background-position:100% 55%}
+  .logo{grid-row:1/4}
+  .lead{margin-top:0}
+  .emblem{width:min(44vh,150px)}.word{width:min(52vh,180px)}
+  .note{font-size:14px}
+  nav{justify-content:center}
+  nav a{width:auto;flex:1;height:50px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){nav a{transition:none}nav a:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main>
+  <h1 class="logo">
+    <img class="emblem" src="assets/emblem.webp" width="430" height="430" alt="">
+    <img class="word" src="assets/wordmark.webp" width="486" height="155" alt="RelaxFull Spa Salon">
+  </h1>
+
+  <p class="lead">Приглашаем на&nbsp;работу в&nbsp;спа-салон</p>
+  <p class="note">Напишите нам в&nbsp;удобный мессенджер: расскажем о&nbsp;вакансиях, условиях и&nbsp;графике.</p>
+
+  <nav aria-label="Связаться с нами">
+    <!-- ССЫЛКИ: замените ВАШ_НИК на ник без @, а ВАШ_НОМЕР на номер с кодом страны, только цифры -->
+    <a href="https://t.me/ВАШ_НИК">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a>
+    <a href="https://wa.me/ВАШ_НОМЕР">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
+  </nav>
+</main>
+</body>
+</html>
