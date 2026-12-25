@@ -78,6 +78,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '1376484514510225'); // без автоматических событий Meta
 fbq('init', '1376484514510225');
 fbq('track', 'PageView');
 </script>
@@ -108,10 +109,10 @@ src="https://www.facebook.com/tr?id=1376484514510225&ev=PageView&noscript=1"
   </nav>
 </main>
 <script>
-// Нажатие на кнопку мессенджера → событие Contact в Meta Pixel
+// Нажатие на кнопку мессенджера → событие Lead в Meta Pixel
 document.querySelectorAll('[data-messenger]').forEach(function (a) {
   a.addEventListener('click', function () {
-    if (window.fbq) fbq('track', 'Contact', {content_name: a.dataset.messenger});
+    if (window.fbq) fbq('track', 'Lead', {content_name: a.dataset.messenger});
   });
 });
 </script>
